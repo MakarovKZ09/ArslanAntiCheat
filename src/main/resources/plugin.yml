@@ -1,9 +1,9 @@
 name: ArslanAntiCheat
-version: 1.1
+version: 3.0
 main: kz.arslan.anticheat.AntiCheatPlugin
-api-version: '1.20'
+api-version: 3.0
 author: Arslan
-description: Custom AntiCheat plugin
+description: Custom AntiCheat plugin with Telegram alerts, BanWave, SQLite history and GUI
 
 commands:
   ac:

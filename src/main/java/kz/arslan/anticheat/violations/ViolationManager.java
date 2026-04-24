@@ -2,6 +2,7 @@ package kz.arslan.anticheat.violations;
 
 import kz.arslan.anticheat.alerts.TelegramAlertManager;
 import kz.arslan.anticheat.banwave.BanWaveManager;
+import kz.arslan.anticheat.database.DatabaseManager;
 import kz.arslan.anticheat.setback.SetbackManager;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -21,18 +22,21 @@ public class ViolationManager {
     private final SetbackManager setbackManager;
     private final BanWaveManager banWaveManager;
     private final TelegramAlertManager telegramAlertManager;
+    private final DatabaseManager databaseManager;
     private final Map<UUID, Integer> violations = new HashMap<>();
 
     public ViolationManager(
             JavaPlugin plugin,
             SetbackManager setbackManager,
             BanWaveManager banWaveManager,
-            TelegramAlertManager telegramAlertManager
+            TelegramAlertManager telegramAlertManager,
+            DatabaseManager databaseManager
     ) {
         this.plugin = plugin;
         this.setbackManager = setbackManager;
         this.banWaveManager = banWaveManager;
         this.telegramAlertManager = telegramAlertManager;
+        this.databaseManager = databaseManager;
     }
 
     public void flag(Player player, String checkName, String details) {
@@ -69,6 +73,7 @@ public class ViolationManager {
             writeLog(player, checkName, details, current);
         }
 
+        databaseManager.logViolation(player, checkName, details, current);
         telegramAlertManager.sendAlert(player, checkName, details, current);
 
         if (setbackEnabled && isMovementCheck(checkName)) {
