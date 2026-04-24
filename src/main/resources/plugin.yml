@@ -1,0 +1,19 @@
+name: ArslanAntiCheat
+version: 1.1
+main: kz.arslan.anticheat.AntiCheatPlugin
+api-version: '1.20'
+author: Arslan
+description: Custom AntiCheat plugin
+
+commands:
+  ac:
+    description: ArslanAntiCheat command
+    usage: /ac
+
+permissions:
+  arslanac.admin:
+    description: Access to AntiCheat admin commands
+    default: op
+  arslanac.alerts:
+    description: Receive AntiCheat alerts
+    default: op

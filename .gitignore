@@ -1,0 +1,35 @@
+# Maven
+target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Java compiled files
+*.class
+
+# Temp
+tmp/
+temp/
+
+# Local config backups
+config.yml.bak
+
+# SQLite / DB
+*.db
+*.sqlite
+
+# Python venv if exists nearby
+.venv/
+venv/

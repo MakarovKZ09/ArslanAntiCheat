@@ -1,0 +1,71 @@
+settings:
+  prefix: "§c[ArslanAC]"
+  kick-enabled: true
+  kick-violations: 5
+  alert-admins: true
+  log-to-file: true
+  setback-enabled: true
+
+  banwave-enabled: true
+  banwave-violations: 10
+
+telegram:
+  enabled: true
+  webhook-url: "http://127.0.0.1:5000/alert"
+
+checks:
+  speed:
+    enabled: true
+    max-walk: 0.32
+    max-sprint: 0.42
+
+  fly:
+    enabled: true
+    max-air-ticks: 25
+
+  autoclicker:
+    enabled: true
+    max-cps: 16
+
+  reach:
+    enabled: true
+    max-reach: 3.35
+
+  nofall:
+    enabled: true
+    min-fall-distance: 5.0
+
+  killaura:
+    enabled: true
+    min-hit-delay-ms: 80
+    max-suspicious-hits: 4
+    max-angle: 75.0
+
+  xray:
+    enabled: true
+    window-seconds: 300
+    max-valuable-ores: 12
+
+  scaffold:
+    enabled: true
+    min-place-delay-ms: 90
+    max-suspicious-places: 5
+    max-down-distance: 1.8
+
+  antibot:
+    enabled: true
+    ip-window-seconds: 60
+    max-joins-per-ip: 3
+    global-window-seconds: 30
+    max-global-joins: 10
+
+  timer:
+    enabled: true
+    min-move-delay-ms: 35
+    max-fast-packets: 12
+
+  antiknockback:
+    enabled: true
+    check-delay-ms: 450
+    max-suspicious: 3
+    min-movement: 0.15
